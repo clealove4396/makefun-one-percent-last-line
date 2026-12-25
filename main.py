@@ -2,11 +2,15 @@
 """One Percent, One Last Line.
 
 A dying smartphone spends its final 1% on one dramatic confession.
-Writes the line to /output/entry.txt, falling back to ./output/entry.txt
-when the root output directory is not writable (e.g. local runs).
+
+The entry line must stay under 160 characters. It is written to
+/output/entry.txt, falling back to ./output/entry.txt when the root
+output directory is not writable (e.g. local runs).
 """
 
 from pathlib import Path
+
+CHAR_LIMIT = 160  # entry must be strictly under this many characters
 
 LINE = (
     "Tell my charger I loved her. Delete my screenshots. "
@@ -26,7 +30,9 @@ def write_entry() -> Path:
 
 
 if __name__ == "__main__":
-    assert len(LINE) < 160, f"Line is {len(LINE)} characters; limit is under 160"
+    assert len(LINE) < CHAR_LIMIT, (
+        f"Line is {len(LINE)} characters; limit is under {CHAR_LIMIT}"
+    )
     path = write_entry()
     print(LINE)
     print(f"({len(LINE)} characters, written to {path})")
